@@ -1,20 +1,49 @@
-# hacknroll2026
+# Assisted Living IoT Hub
 
-Hack&Roll 2026: Assisted Living IoT Hub
-A hardware-based accessibility solution designed to empower individuals with disabilities by bridging the gap between home essentials and immediate delivery services.
+Hack&Roll 2026 project — a hardware-based accessibility device that lets someone order household essentials with a single physical button, without navigating a smartphone or leaving home.
 
-The Vision:
-Navigating the outdoors or managing complex mobile interfaces can be a significant barrier for many members of the disabled community. Inspired by a project I developed years ago, this device simplifies the procurement of household essentials through a one-touch physical interface.
+## The Problem
 
-How It Works
-The device acts as a dedicated IoT gateway for the home:
-Pre-assigned Physical Buttons: Each button is mapped to a specific household essential (e.g., milk, bread, hygiene products).
-Direct Communication: When a button is pressed, the device sends a request to a centralized supermarket backend or API.
-Automated Logistics: The supermarket receives the order and triggers a direct-to-door delivery, bypassing the need for the user to navigate a smartphone or physical store.
+For many people with mobility or dexterity challenges, ordering everyday items online means fighting through complex mobile UIs. The Assisted Living IoT Hub removes that barrier: each pre-assigned button maps to a household essential (milk, bread, hygiene products, etc.). Press it and the order is placed.
 
-Built With
-Hardware:ESP8266 & Arduino Nano
+## How It Works
 
-Connectivity: WiFi
+1. **Input (Arduino Nano):** A 4x4 keypad and 16x2 LCD provide a simple physical interface.
+2. **Transport (ESP8266):** The Nano forwards the selected key over serial; the ESP8266 connects to Wi-Fi and POSTs the request as JSON.
+3. **Backend (Node.js):** An Express + Socket.IO server receives the request, logs it, and pushes it live to a web dashboard.
+4. **Fulfilment:** The request maps to a product order, triggering direct-to-door delivery.
 
-Backend:Node.JS
+## Hardware
+
+| Component | Role |
+|-----------|------|
+| Arduino Nano | Keypad + LCD interface, serial bridge |
+| Espressif ESP8266 | Wi-Fi connectivity, HTTP client |
+| 4x4 matrix keypad | Item selection |
+| 16x2 LCD | User feedback |
+
+## Software
+
+- `Nano.ino` — keypad/LCD firmware and serial output.
+- `ESP.ino` — ESP8266 Wi-Fi + HTTP JSON client.
+- `server.js` — Express/Socket.IO backend that receives and broadcasts orders.
+- `index.html` — live dashboard showing incoming requests.
+
+## Setup
+
+1. In `ESP.ino`, set `ssid`, `password`, and `serverUrl` for your network/server.
+2. Flash `Nano.ino` to the Arduino Nano and `ESP.ino` to the ESP8266.
+3. Install and run the backend:
+
+   ```bash
+   npm install
+   npm start
+   ```
+
+4. Open `index.html` (or the served dashboard) to watch requests arrive.
+
+## Built With
+
+- **Hardware:** ESP8266, Arduino Nano
+- **Connectivity:** Wi-Fi
+- **Backend:** Node.js, Express, Socket.IO

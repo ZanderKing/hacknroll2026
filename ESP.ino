@@ -5,12 +5,13 @@
 #include <SoftwareSerial.h>
 
 // --- Wi-Fi Settings ---
-const char* ssid = "Laptop";
-const char* password = "Pavan1978";
+// Set these to your network before flashing.
+const char* ssid = "YOUR_WIFI_SSID";
+const char* password = "YOUR_WIFI_PASSWORD";
 
 // --- Website API Endpoint ---
-// Replace with your actual website URL or IP address
-const char* serverUrl = "http://172.31.36.249:3000/api/receive";
+// Replace with your own server URL or IP address.
+const char* serverUrl = "http://192.168.1.100:3000/api/receive";
 
 // --- SoftwareSerial Setup ---
 // RX on D7 (GPIO 13), TX on D6 (GPIO 12)
